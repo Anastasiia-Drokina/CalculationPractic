@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геометричний Калькулятор - Круг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Анімований фон */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .geometric-shape {
+            position: absolute;
+            border: 2px solid rgba(0, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .geometric-shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .geometric-shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .geometric-shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 30%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+            25% { transform: translate(50px, -50px) rotate(90deg); opacity: 0.3; }
+            50% { transform: translate(0, -100px) rotate(180deg); opacity: 0.1; }
+            75% { transform: translate(-50px, -50px) rotate(270deg); opacity: 0.3; }
+        }
+
+        /* Навігація */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Заголовок сторінки */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Основний контент */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Секція візуалізації */
+        .visualization-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            background: radial-gradient(circle at center, rgba(0, 255, 255, 0.05) 0%, transparent 70%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #circleCanvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .visualization-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid #00ffff;
+        }
+
+        .visualization-info h3 {
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Секція калькулятора */
+        .calculator-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .input-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .input-card:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+
+        .input-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .unit {
+            position: absolute;
+            right: 1rem;
+            color: #00ffff;
+            font-weight: 700;
+        }
+
+        /* Кнопки */
+        .btn-calculate {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        /* Результати */
+        .results-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s;
+        }
+
+        .results-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .results-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff00ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid #ff00ff;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            background: rgba(255, 0, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            color: #aaa;
+        }
+
+        .result-label span {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+
+        .result-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Формули */
+        .formulas-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .formulas-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            margin-bottom: 1rem;
+        }
+
+        .formula {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        .formula-name {
+            color: #ff00ff;
+            min-width: 100px;
+            font-weight: bold;
+        }
+
+        .formula-eq {
+            color: #00ffff;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .visualization-section {
+                position: relative;
+                top: 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        /* Анімація чисел */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-value {
+            animation: countUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Анімований фон -->
+    <div class="bg-animation">
+        <div class="geometric-shape"></div>
+        <div class="geometric-shape"></div>
+        <div class="geometric-shape"></div>
+    </div>
+
+    <!-- Навігація -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">◉ GEO CALC</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Круг</a></li>
+                <li><a href="#">Квадрат</a></li>
+                <li><a href="#">Трикутник</a></li>
+                <li><a href="#">Прямокутник</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основний контент -->
+    <div class="container">
+        <header class="page-header">
+            <h1>КАЛЬКУЛЯТОР КРУГА</h1>
+            <p>Обчисліть площу, діаметр та довжину дуги кола за відомим радіусом. Візуалізація в реальному часі.</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Візуалізація -->
+            <section class="visualization-section">
+                <div class="canvas-container">
+                    <canvas id="circleCanvas" width="400" height="400"></canvas>
+                </div>
+                <div class="visualization-info">
+                    <h3>📐 Поточні параметри</h3>
+                    <p>Радіус: <strong id="vizRadius">0</strong> | Діаметр: <strong id="vizDiameter">0</strong></p>
+                </div>
+            </section>
+
+            <!-- Калькулятор -->
+            <section class="calculator-section">
+                <div class="input-card">
+                    <h2>⚡ Введіть дані</h2>
+                    <div class="input-group">
+                        <label for="radius">Радіус кола (r)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="radius" placeholder="Введіть радіус" step="0.01" min="0">
+                            <span class="unit">од.</span>
+                        </div>
+                    </div>
+                    <button class="btn-calculate" onclick="calculateCircle()">
+                        Обчислити →
+                    </button>
+                </div>
+
+                <div class="results-card" id="resultsCard">
+                    <h2>✨ Результати</h2>
+                    
+                    <div class="result-item">
+                        <div class="result-label">
+                            Площа круга (S)
+                            <span>S = πr²</span>
+                        </div>
+                        <div class="result-value" id="areaResult">-</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">
+                            Діаметр (d)
+                            <span>d = 2r</span>
+                        </div>
+                        <div class="result-value" id="diameterResult">-</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">
+                            Довжина дуги (О)
+                            <span>О = 2πr</span>
+                        </div>
+                        <div class="result-value" id="circumferenceResult">-</div>
+                    </div>
+                </div>
+
+                <div class="formulas-section">
+                    <h3>📚 Використані формули</h3>
+                    <div class="formula">
+                        <span class="formula-name">Площа:</span>
+                        <span class="formula-eq">S = π × r²</span>
+                    </div>
+                    <div class="formula">
+                        <span class="formula-name">Діаметр:</span>
+                        <span class="formula-eq">d = 2 × r</span>
+                    </div>
+                    <div class="formula">
+                        <span class="formula-name">Довжина:</span>
+                        <span class="formula-eq">О = 2 × π × r</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Ініціалізація canvas
+        const canvas = document.getElementById('circleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Малювання кола
+        function drawCircle(radius) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const maxRadius = Math.min(canvas.width, canvas.height) / 2 - 40;
+            const scale = radius > 0 ? Math.min(maxRadius / radius, maxRadius) : 0;
+            const displayRadius = radius * scale;
+            
+            // Сітка
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= canvas.width; i += 40) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= canvas.height; i += 40) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+            
+            if (radius <= 0) return;
+            
+            // Основне коло з градієнтом
+            const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, displayRadius);
+            gradient.addColorStop(0, 'rgba(0, 255, 255, 0.2)');
+            gradient.addColorStop(1, 'rgba(255, 0, 255, 0.1)');
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, displayRadius, 0, 2 * Math.PI);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Обводка кола
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, displayRadius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#00ffff';
+            ctx.lineWidth = 3;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#00ffff';
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            
+            // Центр
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 5, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ff00ff';
+            ctx.fill();
+            
+            // Радіус
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX + displayRadius, centerY);
+            ctx.strokeStyle = '#ff00ff';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Підписи
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 14px Rajdhani';
+            ctx.textAlign = 'center';
+            ctx.fillText('r', centerX + displayRadius / 2, centerY - 10);
+            ctx.fillText('O', centerX, centerY - displayRadius - 10);
+            
+            // Діаметр (пунктир)
+            ctx.beginPath();
+            ctx.moveTo(centerX - displayRadius, centerY);
+            ctx.lineTo(centerX + displayRadius, centerY);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([10, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+        
+        // Обчислення
+        function calculateCircle() {
+            const radius = parseFloat(document.getElementById('radius').value);
+            
+            if (isNaN(radius) || radius < 0) {
+                alert('Будь ласка, введіть коректне значення радіуса (r ≥ 0)');
+                return;
+            }
+            
+            const pi = Math.PI;
+            const area = pi * Math.pow(radius, 2);
+            const diameter = 2 * radius;
+            const circumference = 2 * pi * radius;
+            
+            // Анімація результатів
+            const resultsCard = document.getElementById('resultsCard');
+            resultsCard.classList.add('visible');
+            
+            // Форматування чисел
+            const formatNumber = (num) => {
+                if (Number.isInteger(num)) return num.toString();
+                return num.toFixed(4).replace(/\.?0+$/, '');
+            };
+            
+            // Оновлення значень з анімацією
+            animateValue('areaResult', area, formatNumber);
+            animateValue('diameterResult', diameter, formatNumber);
+            animateValue('circumferenceResult', circumference, formatNumber);
+            
+            // Оновлення візуалізації
+            document.getElementById('vizRadius').textContent = formatNumber(radius);
+            document.getElementById('vizDiameter').textContent = formatNumber(diameter);
+            drawCircle(radius);
+        }
+        
+        // Анімація чисел
+        function animateValue(elementId, value, formatter) {
+            const element = document.getElementById(elementId);
+            element.classList.remove('animate-value');
+            void element.offsetWidth; // Тригер reflow
+            element.textContent = formatter(value) + (elementId === 'diameterResult' ? ' од.' : ' од.²');
+            element.classList.add('animate-value');
+        }
+        
+        // Реальне оновлення при введенні
+        document.getElementById('radius').addEventListener('input', function(e) {
+            const radius = parseFloat(e.target.value) || 0;
+            document.getElementById('vizRadius').textContent = radius;
+            document.getElementById('vizDiameter').textContent = radius * 2;
+            drawCircle(radius);
+        });
+        
+        // Enter для обчислення
+        document.getElementById('radius').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateCircle();
+        });
+        
+        // Початкове малювання
+        drawCircle(0);
+    </script>
+</body>
+</html>
